@@ -1,0 +1,36 @@
+*** SPICE deck for cell SRAM{sch} from library memory_16x16
+*** Created on Wed Oct 21, 2026 17:03:35
+*** Last revised on Sat Nov 21, 2026 10:18:04
+*** Written on Sat Nov 21, 2026 10:18:07 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** TOP LEVEL CELL: SRAM{sch}
+Mnmos@0 QB Q gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@1 Q QB gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@2 BL WL Q gnd CMOSN L=0.18U W=0.45U
+Mnmos@3 QB WL BLB gnd CMOSN L=0.18U W=0.45U
+Mpmos@0 vdd QB Q vdd CMOSP L=0.18U W=0.36U
+Mpmos@1 vdd Q QB vdd CMOSP L=0.18U W=0.36U
+
+* Spice Code nodes in cell cell 'SRAM{sch}'
+* 6T SRAM Write Margin
+.include "tsmc018.lib"
+VDD  vdd 0 1.8
+VWL  wl  0 1.8
+VBLB blb 0 1.8
+VBL  bl  0 1.8
+Mn0 qb  q   0   0   CMOSN L=0.18U W=0.72U AS=0.458P AD=0.273P PS=3.6U PD=1.92U
+Mn1 q   qb  0   0   CMOSN L=0.18U W=0.72U AS=0.273P AD=0.458P PS=1.92U PD=3.6U
+Mn2 q   wl  bl  0   CMOSN L=0.18U W=0.45U AS=0.223P AD=0.273P PS=1.89U PD=1.92U
+Mn3 blb wl  qb  0   CMOSN L=0.18U W=0.45U AS=0.273P AD=0.223P PS=1.92U PD=1.89U
+Mp0 vdd qb  q   vdd CMOSP L=0.18U W=0.36U AS=0.273P AD=0.267P PS=1.92U PD=2.16U
+Mp1 qb  q   vdd vdd CMOSP L=0.18U W=0.36U AS=0.267P AD=0.273P PS=2.16U PD=1.92U
+.nodeset V(q)=1.8 V(qb)=0
+.dc VBL 1.8 0 -0.002
+.meas dc V_BL_flip     WHEN V(q)=V(qb)
+.meas dc Write_Margin  PARAM 1.8-V_BL_flip
+.meas dc V_Q_at_flip   FIND V(q) WHEN V(q)=V(qb)
+.meas dc V_Q_min_after MIN  V(q)
+.end
+.END

@@ -1,0 +1,49 @@
+*** SPICE deck for cell sense_amplifier{sch} from library memory_16x16
+*** Created on Thu Oct 22, 2026 17:09:03
+*** Last revised on Sat Nov 21, 2026 10:26:18
+*** Written on Sat Nov 21, 2026 10:27:26 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** TOP LEVEL CELL: sense_amplifier{sch}
+Mnmos@0 SA_L SA_R net@2280 gnd CMOSN L=0.18U W=0.72U
+Mnmos@1 SA_R SA_L net@2281 gnd CMOSN L=0.18U W=0.72U
+Mnmos@2 net@2280 BL net@2282 gnd CMOSN L=0.18U W=0.9U
+Mnmos@3 net@2281 BLB net@2282 gnd CMOSN L=0.18U W=0.9U
+Mnmos@5 net@2282 SEN gnd gnd CMOSN L=0.18U W=1.8U
+Mnmos@6 SER SA_L net@2302 gnd CMOSN L=0.18U W=0.54U
+Mnmos@7 net@2302 SEL gnd gnd CMOSN L=0.18U W=0.54U
+Mnmos@8 SEL SA_R net@2316 gnd CMOSN L=0.18U W=0.54U
+Mnmos@9 net@2316 SER gnd gnd CMOSN L=0.18U W=0.54U
+Mpmos@0 vdd SA_R SA_L vdd CMOSP L=0.18U W=0.72U
+Mpmos@1 vdd SEN SA_L vdd CMOSP L=0.18U W=0.72U
+Mpmos@2 vdd SEN SA_R vdd CMOSP L=0.18U W=0.72U
+Mpmos@3 vdd SA_L SA_R vdd CMOSP L=0.18U W=0.72U
+Mpmos@4 vdd SA_L SER vdd CMOSP L=0.18U W=0.72U
+Mpmos@5 vdd SEL SER vdd CMOSP L=0.18U W=0.72U
+Mpmos@6 vdd SA_R SEL vdd CMOSP L=0.18U W=0.72U
+Mpmos@7 vdd SER SEL vdd CMOSP L=0.18U W=0.72U
+
+* Spice Code nodes in cell cell 'sense_amplifier{sch}'
+.include "tsmc018.lib"
+* 1. Power & Output Loads
+VDD_SRC VDD 0 DC 1.8
+C_SEL   SEL 0 20f
+C_SER   SER 0 20f
+* 2. Sweep Bitline Differential dV
+.param dV=100m
+.step param dV list 80m 82m 84m 86m 88m 90m 95m 100m 150m 200m
+* 3. Bitline & Sense Enable Stimulus
+VBL  BL  0 PWL(0 1.8      10n 1.8      10.1n {1.8-dV} 20n {1.8-dV})
+VBLB BLB 0 PWL(0 {1.8-dV} 10n {1.8-dV} 10.1n 1.8      20n 1.8)
+VSEN SEN 0 PWL(0 0  4n 0 4.1n 1.8 8n 1.8 8.1n 0  14n 0 14.1n 1.8 18n 1.8 18.1n 0)
+* 4. Simulation
+.ic V(SEL)=1.8 V(SER)=0
+.tran 0.01n 20n uic
+* 5. Measurements
+.meas tran SEL_c1  FIND V(SEL) AT=6n
+.meas tran SER_c1  FIND V(SER) AT=6n
+.meas tran SEL_c2  FIND V(SEL) AT=16n
+.meas tran SER_c2  FIND V(SER) AT=16n
+.meas tran eval_c1 TRIG V(SEN) VAL=0.9 TD=13.9n RISE=1 TARG V(SEL) VAL=0.9 TD=13.9n FALL=1
+.END

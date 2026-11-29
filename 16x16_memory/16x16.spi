@@ -1,0 +1,576 @@
+*** SPICE deck for cell 16x16{sch} from library memory_16x16
+*** Created on Fri Oct 30, 2026 14:17:34
+*** Last revised on Sat Nov 21, 2026 09:34:26
+*** Written on Sat Nov 21, 2026 09:34:31 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** SUBCIRCUIT memory_16x16__SRAM FROM CELL SRAM{sch}
+.SUBCKT memory_16x16__SRAM BL BLB gnd vdd WL
+Mnmos@0 QB Q gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@1 Q QB gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@2 BL WL Q gnd CMOSN L=0.18U W=0.45U
+Mnmos@3 QB WL BLB gnd CMOSN L=0.18U W=0.45U
+Mpmos@0 vdd QB Q vdd CMOSP L=0.18U W=0.36U
+Mpmos@1 vdd Q QB vdd CMOSP L=0.18U W=0.36U
+.ENDS memory_16x16__SRAM
+
+*** SUBCIRCUIT memory_16x16__2_4HP FROM CELL 2_4HP{sch}
+.SUBCKT memory_16x16__2_4HP A B D0 D1 D2 D3 EN gnd vdd
+Mnmos@0 A_ A gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@9 B_ B gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@24 D2 A_ gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@25 D2 B gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@26 EN A net@614 gnd CMOSN L=0.18U W=0.54U
+Mnmos@27 net@614 B_ D2 gnd CMOSN L=0.18U W=0.54U
+Mnmos@28 D0 A gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@29 D0 B gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@30 EN A_ net@558 gnd CMOSN L=0.18U W=0.54U
+Mnmos@31 net@558 B_ D0 gnd CMOSN L=0.18U W=0.54U
+Mnmos@32 D1 A gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@33 D1 B_ gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@34 EN A_ net@586 gnd CMOSN L=0.18U W=0.54U
+Mnmos@35 net@586 B D1 gnd CMOSN L=0.18U W=0.54U
+Mnmos@36 D3 A_ gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@37 D3 B_ gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@38 EN A net@642 gnd CMOSN L=0.18U W=0.54U
+Mnmos@39 net@642 B D3 gnd CMOSN L=0.18U W=0.54U
+Mpmos@0 vdd A A_ vdd CMOSP L=0.18U W=0.72U
+Mpmos@9 vdd B B_ vdd CMOSP L=0.18U W=0.72U
+Mpmos@18 EN A_ net@615 vdd CMOSP L=0.18U W=0.72U
+Mpmos@19 net@615 B D2 vdd CMOSP L=0.18U W=0.72U
+Mpmos@20 EN A net@559 vdd CMOSP L=0.18U W=0.72U
+Mpmos@21 net@559 B D0 vdd CMOSP L=0.18U W=0.72U
+Mpmos@22 EN A net@587 vdd CMOSP L=0.18U W=0.72U
+Mpmos@23 net@587 B_ D1 vdd CMOSP L=0.18U W=0.72U
+Mpmos@24 EN A_ net@643 vdd CMOSP L=0.18U W=0.72U
+Mpmos@25 net@643 B_ D3 vdd CMOSP L=0.18U W=0.72U
+.ENDS memory_16x16__2_4HP
+
+*** SUBCIRCUIT memory_16x16__4_16_HP FROM CELL 4_16_HP{sch}
+.SUBCKT memory_16x16__4_16_HP A0 A1 A2 A3 D0 D1 D10 D11 D12 D13 D14 D15 D2 D3 D4 D5 D6 D7 D8 D9 EN gnd vdd
+X_2_4HP@0 A2 A3 net@1083 net@1102 net@1121 net@1140 EN gnd vdd memory_16x16__2_4HP
+X_2_4HP@1 A0 A1 D0 D1 D2 D3 net@1083 gnd vdd memory_16x16__2_4HP
+X_2_4HP@2 A0 A1 D4 D5 D6 D7 net@1102 gnd vdd memory_16x16__2_4HP
+X_2_4HP@3 A0 A1 D8 D9 D10 D11 net@1121 gnd vdd memory_16x16__2_4HP
+X_2_4HP@4 A0 A1 D12 D13 D14 D15 net@1140 gnd vdd memory_16x16__2_4HP
+.ENDS memory_16x16__4_16_HP
+
+*** SUBCIRCUIT memory_16x16__col_mux FROM CELL col_mux{sch}
+.SUBCKT memory_16x16__col_mux BL_L BL_U BLB_L BLB_U gnd SEL vdd
+Mnmos@0 BL_U SEL BL_L gnd CMOSN L=0.18U W=1.62U
+Mnmos@2 SEL_B SEL gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@3 BLB_U SEL BLB_L gnd CMOSN L=0.18U W=1.62U
+Mpmos@0 BL_U SEL_B BL_L vdd CMOSP L=0.18U W=1.98U
+Mpmos@2 vdd SEL SEL_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@3 BLB_U SEL_B BLB_L vdd CMOSP L=0.18U W=1.98U
+.ENDS memory_16x16__col_mux
+
+*** SUBCIRCUIT memory_16x16__dff FROM CELL dff{sch}
+.SUBCKT memory_16x16__dff CLK D gnd Q vdd
+Mnmos@0 CLKB CLK gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@1 CLK_INT CLKB gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@2 D CLKB M1 gnd CMOSN L=0.18U W=0.36U
+Mnmos@3 net@1889 M1 gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@4 MFB net@1889 gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@5 M1 CLK_INT MFB gnd CMOSN L=0.18U W=0.36U
+Mnmos@6 net@1889 CLK_INT S1 gnd CMOSN L=0.18U W=0.36U
+Mnmos@7 Q S1 gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@8 SFB Q gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@9 S1 CLKB SFB gnd CMOSN L=0.18U W=0.36U
+Mpmos@0 vdd CLK CLKB vdd CMOSP L=0.18U W=0.72U
+Mpmos@1 vdd CLKB CLK_INT vdd CMOSP L=0.18U W=0.72U
+Mpmos@2 D CLK_INT M1 vdd CMOSP L=0.18U W=0.72U
+Mpmos@3 vdd M1 net@1889 vdd CMOSP L=0.18U W=0.72U
+Mpmos@4 vdd net@1889 MFB vdd CMOSP L=0.18U W=0.36U
+Mpmos@5 M1 CLKB MFB vdd CMOSP L=0.18U W=0.72U
+Mpmos@6 net@1889 CLKB S1 vdd CMOSP L=0.18U W=0.72U
+Mpmos@7 vdd S1 Q vdd CMOSP L=0.18U W=0.72U
+Mpmos@8 vdd Q SFB vdd CMOSP L=0.18U W=0.36U
+Mpmos@9 S1 CLK_INT SFB vdd CMOSP L=0.18U W=0.72U
+.ENDS memory_16x16__dff
+
+*** SUBCIRCUIT memory_16x16__control_logic FROM CELL control_logic{sch}
+.SUBCKT memory_16x16__control_logic CLK_IN DEN EN gnd PCH_INT R_W SEN_INT vdd WEN_INT
+Mnmos@0 CLK_B CLK_IN gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@1 R_W_B R_W gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@2 EN_B Bit0_Q net@6073 gnd CMOSN L=0.18U W=1.62U
+Mnmos@3 net@6073 Bit1_Q net@6074 gnd CMOSN L=0.18U W=1.62U
+Mnmos@4 net@6074 Bit2_Q gnd gnd CMOSN L=0.18U W=1.62U
+Mnmos@5 EN EN_B gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@6 PCH_INT EN net@6095 gnd CMOSN L=0.18U W=0.72U
+Mnmos@7 net@6095 CLK_IN gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@8 WEN_B EN net@5974 gnd CMOSN L=0.18U W=1.08U
+Mnmos@9 net@5974 CLK_B net@5975 gnd CMOSN L=0.18U W=1.08U
+Mnmos@10 net@5975 R_W_B gnd gnd CMOSN L=0.18U W=1.08U
+Mnmos@11 WEN_INT WEN_B gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@12 SEN_B EN net@6002 gnd CMOSN L=0.18U W=1.08U
+Mnmos@13 net@6002 CLK_B net@6003 gnd CMOSN L=0.18U W=1.08U
+Mnmos@14 net@6003 R_W gnd gnd CMOSN L=0.18U W=1.08U
+Mnmos@15 SEN_INT SEN_B gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@16 Bit0_Q_B Bit0_Q gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@17 Bit1_Q_B Bit1_Q gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@18 Bit2_Q_B Bit2_Q gnd gnd CMOSN L=0.18U W=0.45U
+Mnmos@19 DEN_B EN net@6027 gnd CMOSN L=0.18U W=0.72U
+Mnmos@20 net@6027 CLK_B gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@21 DEN DEN_B gnd gnd CMOSN L=0.18U W=0.45U
+Mpmos@0 vdd CLK_IN CLK_B vdd CMOSP L=0.18U W=0.9U
+Mpmos@1 vdd R_W R_W_B vdd CMOSP L=0.18U W=0.9U
+Mpmos@2 vdd Bit0_Q EN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@3 vdd Bit1_Q EN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@4 vdd Bit2_Q EN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@5 vdd EN_B EN vdd CMOSP L=0.18U W=0.9U
+Mpmos@6 vdd EN PCH_INT vdd CMOSP L=0.18U W=0.72U
+Mpmos@7 vdd CLK_IN PCH_INT vdd CMOSP L=0.18U W=1.8U
+Mpmos@8 vdd EN WEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@9 vdd CLK_B WEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@10 vdd R_W_B WEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@11 vdd WEN_B WEN_INT vdd CMOSP L=0.18U W=0.9U
+Mpmos@12 vdd EN SEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@13 vdd CLK_B SEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@14 vdd R_W SEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@15 vdd SEN_B SEN_INT vdd CMOSP L=0.18U W=0.9U
+Mpmos@16 vdd Bit0_Q Bit0_Q_B vdd CMOSP L=0.18U W=0.9U
+Mpmos@17 vdd Bit1_Q Bit1_Q_B vdd CMOSP L=0.18U W=0.9U
+Mpmos@18 vdd Bit2_Q Bit2_Q_B vdd CMOSP L=0.18U W=0.9U
+Mpmos@19 vdd EN DEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@20 vdd CLK_B DEN_B vdd CMOSP L=0.18U W=0.72U
+Mpmos@21 vdd DEN_B DEN vdd CMOSP L=0.18U W=0.9U
+Xdff@0 CLK_IN Bit0_Q_B gnd Bit0_Q vdd memory_16x16__dff
+Xdff@1 Bit0_Q_B Bit1_Q_B gnd Bit1_Q vdd memory_16x16__dff
+Xdff@2 Bit1_Q_B Bit2_Q_B gnd Bit2_Q vdd memory_16x16__dff
+.ENDS memory_16x16__control_logic
+
+*** SUBCIRCUIT memory_16x16__input_buffer FROM CELL input_buffer{sch}
+.SUBCKT memory_16x16__input_buffer gnd IN OUT vdd
+Mnmos@1 net@864 IN gnd gnd CMOSN L=0.18U W=0.27U
+Mnmos@2 net@870 net@864 gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@5 net@868 net@870 gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@6 OUT net@868 gnd gnd CMOSN L=0.18U W=1.44U
+Mpmos@0 vdd IN net@864 vdd CMOSP L=0.18U W=0.36U
+Mpmos@1 vdd net@864 net@870 vdd CMOSP L=0.18U W=0.72U
+Mpmos@4 vdd net@870 net@868 vdd CMOSP L=0.18U W=1.44U
+Mpmos@5 vdd net@868 OUT vdd CMOSP L=0.18U W=2.88U
+.ENDS memory_16x16__input_buffer
+
+*** SUBCIRCUIT memory_16x16__output_buffer FROM CELL output_buffer{sch}
+.SUBCKT memory_16x16__output_buffer gnd IN OUT vdd
+Mnmos@1 net@1224 IN gnd gnd CMOSN L=0.18U W=0.27U
+Mnmos@2 net@1237 net@1224 gnd gnd CMOSN L=0.18U W=0.36U
+Mnmos@3 net@1228 net@1226 gnd gnd CMOSN L=0.18U W=2.88U
+Mnmos@4 OUT net@1228 gnd gnd CMOSN L=0.18U W=5.76U
+Mnmos@5 net@1235 net@1237 gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@6 net@1226 net@1235 gnd gnd CMOSN L=0.18U W=1.44U
+Mpmos@0 vdd IN net@1224 vdd CMOSP L=0.18U W=0.36U
+Mpmos@1 vdd net@1224 net@1237 vdd CMOSP L=0.18U W=0.72U
+Mpmos@2 vdd net@1226 net@1228 vdd CMOSP L=0.18U W=5.76U
+Mpmos@3 vdd net@1228 OUT vdd CMOSP L=0.18U W=11.52U
+Mpmos@4 vdd net@1237 net@1235 vdd CMOSP L=0.18U W=1.44U
+Mpmos@5 vdd net@1235 net@1226 vdd CMOSP L=0.18U W=2.88U
+.ENDS memory_16x16__output_buffer
+
+*** SUBCIRCUIT memory_16x16__precharge FROM CELL precharge{sch}
+.SUBCKT memory_16x16__precharge BL BLB PCH vdd
+Mpmos@0 BLB PCH BL vdd CMOSP L=0.18U W=1.62U
+Mpmos@1 BL PCH vdd vdd CMOSP L=0.18U W=1.44U
+Mpmos@2 vdd PCH BLB vdd CMOSP L=0.18U W=1.44U
+.ENDS memory_16x16__precharge
+
+*** SUBCIRCUIT memory_16x16__sense_amplifier FROM CELL sense_amplifier{sch}
+.SUBCKT memory_16x16__sense_amplifier BL BLB gnd SEL SEN SER vdd
+Mnmos@0 SA_L SA_R net@2280 gnd CMOSN L=0.18U W=0.72U
+Mnmos@1 SA_R SA_L net@2281 gnd CMOSN L=0.18U W=0.72U
+Mnmos@2 net@2280 BL net@2282 gnd CMOSN L=0.18U W=0.9U
+Mnmos@3 net@2281 BLB net@2282 gnd CMOSN L=0.18U W=0.9U
+Mnmos@5 net@2282 SEN gnd gnd CMOSN L=0.18U W=1.8U
+Mnmos@6 SER SA_L net@2302 gnd CMOSN L=0.18U W=0.54U
+Mnmos@7 net@2302 SEL gnd gnd CMOSN L=0.18U W=0.54U
+Mnmos@8 SEL SA_R net@2316 gnd CMOSN L=0.18U W=0.54U
+Mnmos@9 net@2316 SER gnd gnd CMOSN L=0.18U W=0.54U
+Mpmos@0 vdd SA_R SA_L vdd CMOSP L=0.18U W=0.72U
+Mpmos@1 vdd SEN SA_L vdd CMOSP L=0.18U W=0.72U
+Mpmos@2 vdd SEN SA_R vdd CMOSP L=0.18U W=0.72U
+Mpmos@3 vdd SA_L SA_R vdd CMOSP L=0.18U W=0.72U
+Mpmos@4 vdd SA_L SER vdd CMOSP L=0.18U W=0.72U
+Mpmos@5 vdd SEL SER vdd CMOSP L=0.18U W=0.72U
+Mpmos@6 vdd SA_R SEL vdd CMOSP L=0.18U W=0.72U
+Mpmos@7 vdd SER SEL vdd CMOSP L=0.18U W=0.72U
+.ENDS memory_16x16__sense_amplifier
+
+*** SUBCIRCUIT memory_16x16__8bit_SIPO FROM CELL 8bit_SIPO{sch}
+.SUBCKT memory_16x16__8bit_SIPO ADDR_IN CLK_IN Col_Addr[3] Col_Addr[2] Col_Addr[1] Col_Addr[0] gnd Row_Addr[3] Row_Addr[2] Row_Addr[1] Row_Addr[0] vdd
+Xdff@0 CLK_IN ADDR_IN gnd Row_Addr[3] vdd memory_16x16__dff
+Xdff@1 CLK_IN Row_Addr[3] gnd Row_Addr[2] vdd memory_16x16__dff
+Xdff@2 CLK_IN Row_Addr[2] gnd Row_Addr[1] vdd memory_16x16__dff
+Xdff@3 CLK_IN Row_Addr[1] gnd Row_Addr[0] vdd memory_16x16__dff
+Xdff@4 CLK_IN Row_Addr[0] gnd Col_Addr[3] vdd memory_16x16__dff
+Xdff@5 CLK_IN Col_Addr[3] gnd Col_Addr[2] vdd memory_16x16__dff
+Xdff@6 CLK_IN Col_Addr[2] gnd Col_Addr[1] vdd memory_16x16__dff
+Xdff@7 CLK_IN Col_Addr[1] gnd Col_Addr[0] vdd memory_16x16__dff
+.ENDS memory_16x16__8bit_SIPO
+
+*** SUBCIRCUIT memory_16x16__write_driver FROM CELL write_driver{sch}
+.SUBCKT memory_16x16__write_driver BL BLB DATA EN gnd vdd
+Mnmos@0 EN_ EN gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@1 DATA_ DATA gnd gnd CMOSN L=0.18U W=0.72U
+Mnmos@2 BL DATA_ net@1082 gnd CMOSN L=0.18U W=2.16U
+Mnmos@3 net@1082 EN gnd gnd CMOSN L=0.18U W=2.16U
+Mnmos@4 BLB DATA net@1085 gnd CMOSN L=0.18U W=2.16U
+Mnmos@5 net@1085 EN gnd gnd CMOSN L=0.18U W=2.16U
+Mpmos@0 vdd EN EN_ vdd CMOSP L=0.18U W=1.44U
+Mpmos@1 vdd DATA DATA_ vdd CMOSP L=0.18U W=1.44U
+Mpmos@2 net@1081 DATA_ BL vdd CMOSP L=0.18U W=1.44U
+Mpmos@3 vdd EN_ net@1081 vdd CMOSP L=0.18U W=1.44U
+Mpmos@4 net@1086 DATA BLB vdd CMOSP L=0.18U W=1.44U
+Mpmos@5 vdd EN_ net@1086 vdd CMOSP L=0.18U W=1.44U
+.ENDS memory_16x16__write_driver
+
+*** TOP LEVEL CELL: 16x16{sch}
+XSRAM@0 BL_0 BLB_0 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@1 BL_1 BLB_1 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@2 BL_2 BLB_2 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@3 BL_3 BLB_3 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@4 BL_4 BLB_4 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@5 BL_5 BLB_5 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@6 BL_6 BLB_6 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@7 BL_7 BLB_7 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@8 BL_8 BLB_8 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@9 BL_9 BLB_9 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@10 BL_10 BLB_10 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@11 BL_11 BLB_11 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@12 BL_12 BLB_12 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@13 BL_13 BLB_13 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@14 BL_14 BLB_14 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@15 BL_15 BLB_15 gnd vdd WL0 memory_16x16__SRAM
+XSRAM@16 BL_0 BLB_0 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@17 BL_1 BLB_1 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@18 BL_2 BLB_2 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@19 BL_3 BLB_3 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@20 BL_4 BLB_4 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@21 BL_5 BLB_5 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@22 BL_6 BLB_6 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@23 BL_7 BLB_7 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@24 BL_8 BLB_8 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@25 BL_9 BLB_9 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@26 BL_10 BLB_10 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@27 BL_11 BLB_11 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@28 BL_12 BLB_12 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@29 BL_13 BLB_13 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@30 BL_14 BLB_14 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@31 BL_15 BLB_15 gnd vdd WL1 memory_16x16__SRAM
+XSRAM@32 BL_0 BLB_0 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@33 BL_1 BLB_1 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@34 BL_2 BLB_2 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@35 BL_3 BLB_3 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@36 BL_4 BLB_4 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@37 BL_5 BLB_5 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@38 BL_6 BLB_6 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@39 BL_7 BLB_7 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@40 BL_8 BLB_8 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@41 BL_9 BLB_9 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@42 BL_10 BLB_10 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@43 BL_11 BLB_11 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@44 BL_12 BLB_12 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@45 BL_13 BLB_13 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@46 BL_14 BLB_14 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@47 BL_15 BLB_15 gnd vdd WL2 memory_16x16__SRAM
+XSRAM@48 BL_0 BLB_0 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@49 BL_1 BLB_1 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@50 BL_2 BLB_2 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@51 BL_3 BLB_3 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@52 BL_4 BLB_4 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@53 BL_5 BLB_5 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@54 BL_6 BLB_6 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@55 BL_7 BLB_7 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@56 BL_8 BLB_8 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@57 BL_9 BLB_9 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@58 BL_10 BLB_10 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@59 BL_11 BLB_11 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@60 BL_12 BLB_12 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@61 BL_13 BLB_13 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@62 BL_14 BLB_14 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@63 BL_15 BLB_15 gnd vdd WL3 memory_16x16__SRAM
+XSRAM@64 BL_0 BLB_0 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@65 BL_1 BLB_1 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@66 BL_2 BLB_2 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@67 BL_3 BLB_3 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@68 BL_4 BLB_4 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@69 BL_5 BLB_5 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@70 BL_6 BLB_6 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@71 BL_7 BLB_7 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@72 BL_8 BLB_8 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@73 BL_9 BLB_9 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@74 BL_10 BLB_10 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@75 BL_11 BLB_11 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@76 BL_12 BLB_12 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@77 BL_13 BLB_13 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@78 BL_14 BLB_14 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@79 BL_15 BLB_15 gnd vdd WL4 memory_16x16__SRAM
+XSRAM@80 BL_0 BLB_0 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@81 BL_1 BLB_1 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@82 BL_2 BLB_2 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@83 BL_3 BLB_3 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@84 BL_4 BLB_4 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@85 BL_5 BLB_5 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@86 BL_6 BLB_6 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@87 BL_7 BLB_7 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@88 BL_8 BLB_8 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@89 BL_9 BLB_9 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@90 BL_10 BLB_10 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@91 BL_11 BLB_11 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@92 BL_12 BLB_12 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@93 BL_13 BLB_13 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@94 BL_14 BLB_14 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@95 BL_15 BLB_15 gnd vdd WL5 memory_16x16__SRAM
+XSRAM@96 BL_0 BLB_0 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@97 BL_1 BLB_1 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@98 BL_2 BLB_2 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@99 BL_3 BLB_3 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@100 BL_4 BLB_4 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@101 BL_5 BLB_5 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@102 BL_6 BLB_6 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@103 BL_7 BLB_7 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@104 BL_8 BLB_8 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@105 BL_9 BLB_9 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@106 BL_10 BLB_10 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@107 BL_11 BLB_11 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@108 BL_12 BLB_12 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@109 BL_13 BLB_13 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@110 BL_14 BLB_14 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@111 BL_15 BLB_15 gnd vdd WL6 memory_16x16__SRAM
+XSRAM@112 BL_0 BLB_0 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@113 BL_1 BLB_1 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@114 BL_2 BLB_2 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@115 BL_3 BLB_3 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@116 BL_4 BLB_4 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@117 BL_5 BLB_5 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@118 BL_6 BLB_6 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@119 BL_7 BLB_7 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@120 BL_8 BLB_8 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@121 BL_9 BLB_9 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@122 BL_10 BLB_10 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@123 BL_11 BLB_11 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@124 BL_12 BLB_12 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@125 BL_13 BLB_13 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@126 BL_14 BLB_14 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@127 BL_15 BLB_15 gnd vdd WL7 memory_16x16__SRAM
+XSRAM@128 BL_0 BLB_0 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@129 BL_1 BLB_1 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@130 BL_2 BLB_2 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@131 BL_3 BLB_3 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@132 BL_4 BLB_4 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@133 BL_5 BLB_5 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@134 BL_6 BLB_6 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@135 BL_7 BLB_7 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@136 BL_8 BLB_8 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@137 BL_9 BLB_9 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@138 BL_10 BLB_10 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@139 BL_11 BLB_11 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@140 BL_12 BLB_12 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@141 BL_13 BLB_13 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@142 BL_14 BLB_14 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@143 BL_15 BLB_15 gnd vdd WL8 memory_16x16__SRAM
+XSRAM@144 BL_0 BLB_0 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@145 BL_1 BLB_1 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@146 BL_2 BLB_2 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@147 BL_3 BLB_3 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@148 BL_4 BLB_4 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@149 BL_5 BLB_5 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@150 BL_6 BLB_6 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@151 BL_7 BLB_7 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@152 BL_8 BLB_8 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@153 BL_9 BLB_9 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@154 BL_10 BLB_10 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@155 BL_11 BLB_11 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@156 BL_12 BLB_12 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@157 BL_13 BLB_13 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@158 BL_14 BLB_14 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@159 BL_15 BLB_15 gnd vdd WL9 memory_16x16__SRAM
+XSRAM@160 BL_0 BLB_0 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@161 BL_1 BLB_1 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@162 BL_2 BLB_2 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@163 BL_3 BLB_3 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@164 BL_4 BLB_4 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@165 BL_5 BLB_5 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@166 BL_6 BLB_6 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@167 BL_7 BLB_7 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@168 BL_8 BLB_8 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@169 BL_9 BLB_9 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@170 BL_10 BLB_10 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@171 BL_11 BLB_11 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@172 BL_12 BLB_12 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@173 BL_13 BLB_13 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@174 BL_14 BLB_14 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@175 BL_15 BLB_15 gnd vdd WL10 memory_16x16__SRAM
+XSRAM@176 BL_0 BLB_0 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@177 BL_1 BLB_1 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@178 BL_2 BLB_2 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@179 BL_3 BLB_3 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@180 BL_4 BLB_4 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@181 BL_5 BLB_5 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@182 BL_6 BLB_6 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@183 BL_7 BLB_7 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@184 BL_8 BLB_8 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@185 BL_9 BLB_9 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@186 BL_10 BLB_10 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@187 BL_11 BLB_11 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@188 BL_12 BLB_12 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@189 BL_13 BLB_13 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@190 BL_14 BLB_14 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@191 BL_15 BLB_15 gnd vdd WL11 memory_16x16__SRAM
+XSRAM@192 BL_0 BLB_0 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@193 BL_1 BLB_1 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@194 BL_2 BLB_2 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@195 BL_3 BLB_3 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@196 BL_4 BLB_4 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@197 BL_5 BLB_5 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@198 BL_6 BLB_6 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@199 BL_7 BLB_7 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@200 BL_8 BLB_8 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@201 BL_9 BLB_9 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@202 BL_10 BLB_10 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@203 BL_11 BLB_11 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@204 BL_12 BLB_12 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@205 BL_13 BLB_13 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@206 BL_14 BLB_14 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@207 BL_15 BLB_15 gnd vdd WL12 memory_16x16__SRAM
+XSRAM@208 BL_0 BLB_0 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@209 BL_1 BLB_1 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@210 BL_2 BLB_2 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@211 BL_3 BLB_3 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@212 BL_4 BLB_4 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@213 BL_5 BLB_5 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@214 BL_6 BLB_6 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@215 BL_7 BLB_7 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@216 BL_8 BLB_8 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@217 BL_9 BLB_9 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@218 BL_10 BLB_10 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@219 BL_11 BLB_11 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@220 BL_12 BLB_12 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@221 BL_13 BLB_13 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@222 BL_14 BLB_14 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@223 BL_15 BLB_15 gnd vdd WL13 memory_16x16__SRAM
+XSRAM@224 BL_0 BLB_0 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@225 BL_1 BLB_1 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@226 BL_2 BLB_2 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@227 BL_3 BLB_3 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@228 BL_4 BLB_4 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@229 BL_5 BLB_5 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@230 BL_6 BLB_6 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@231 BL_7 BLB_7 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@232 BL_8 BLB_8 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@233 BL_9 BLB_9 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@234 BL_10 BLB_10 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@235 BL_11 BLB_11 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@236 BL_12 BLB_12 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@237 BL_13 BLB_13 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@238 BL_14 BLB_14 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@239 BL_15 BLB_15 gnd vdd WL14 memory_16x16__SRAM
+XSRAM@240 BL_0 BLB_0 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@241 BL_1 BLB_1 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@242 BL_2 BLB_2 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@243 BL_3 BLB_3 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@244 BL_4 BLB_4 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@245 BL_5 BLB_5 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@246 BL_6 BLB_6 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@247 BL_7 BLB_7 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@248 BL_8 BLB_8 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@249 BL_9 BLB_9 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@250 BL_10 BLB_10 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@251 BL_11 BLB_11 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@252 BL_12 BLB_12 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@253 BL_13 BLB_13 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@254 BL_14 BLB_14 gnd vdd WL15 memory_16x16__SRAM
+XSRAM@255 BL_15 BLB_15 gnd vdd WL15 memory_16x16__SRAM
+Xcol_dec@0 CA0 CA1 CA2 CA3 SEL0 SEL1 SEL10 SEL11 SEL12 SEL13 SEL14 SEL15 SEL2 SEL3 SEL4 SEL5 SEL6 SEL7 SEL8 SEL9 DEN gnd vdd memory_16x16__4_16_HP
+Xcol_mux@0 BL_L BL_0 BLB_L BLB_0 gnd SEL0 vdd memory_16x16__col_mux
+Xcol_mux@1 BL_L BL_1 BLB_L BLB_1 gnd SEL1 vdd memory_16x16__col_mux
+Xcol_mux@2 BL_L BL_2 BLB_L BLB_2 gnd SEL2 vdd memory_16x16__col_mux
+Xcol_mux@3 BL_L BL_3 BLB_L BLB_3 gnd SEL3 vdd memory_16x16__col_mux
+Xcol_mux@4 BL_L BL_4 BLB_L BLB_4 gnd SEL4 vdd memory_16x16__col_mux
+Xcol_mux@5 BL_L BL_5 BLB_L BLB_5 gnd SEL5 vdd memory_16x16__col_mux
+Xcol_mux@6 BL_L BL_6 BLB_L BLB_6 gnd SEL6 vdd memory_16x16__col_mux
+Xcol_mux@7 BL_L BL_7 BLB_L BLB_7 gnd SEL7 vdd memory_16x16__col_mux
+Xcol_mux@8 BL_L BL_8 BLB_L BLB_8 gnd SEL8 vdd memory_16x16__col_mux
+Xcol_mux@9 BL_L BL_9 BLB_L BLB_9 gnd SEL9 vdd memory_16x16__col_mux
+Xcol_mux@10 BL_L BL_10 BLB_L BLB_10 gnd SEL10 vdd memory_16x16__col_mux
+Xcol_mux@11 BL_L BL_11 BLB_L BLB_11 gnd SEL11 vdd memory_16x16__col_mux
+Xcol_mux@12 BL_L BL_12 BLB_L BLB_12 gnd SEL12 vdd memory_16x16__col_mux
+Xcol_mux@13 BL_L BL_13 BLB_L BLB_13 gnd SEL13 vdd memory_16x16__col_mux
+Xcol_mux@14 BL_L BL_14 BLB_L BLB_14 gnd SEL14 vdd memory_16x16__col_mux
+Xcol_mux@15 BL_L BL_15 BLB_L BLB_15 gnd SEL15 vdd memory_16x16__col_mux
+Xctrl_logic@0 CLK_INT DEN ctrl_logic@0_EN gnd PCH_INT R_W_INT SEN_INT vdd WEN_INT memory_16x16__control_logic
+Xin_buf@1 gnd CLK_IN CLK_INT vdd memory_16x16__input_buffer
+Xin_buf@2 gnd ADDR_IN ADDR_IN_INT vdd memory_16x16__input_buffer
+Xin_buf@3 gnd R_W R_W_INT vdd memory_16x16__input_buffer
+Xin_buf@9 gnd DATA DATA_INT vdd memory_16x16__input_buffer
+Xoutput_b@0 gnd DATA_OUT_INT DATA_OUT vdd memory_16x16__output_buffer
+Xoutput_b@1 gnd DATA_OUT_B_INT DATA_OUT_B vdd memory_16x16__output_buffer
+Xprecharg@0 BL_0 BLB_0 PCH_INT vdd memory_16x16__precharge
+Xprecharg@1 BL_1 BLB_1 PCH_INT vdd memory_16x16__precharge
+Xprecharg@2 BL_2 BLB_2 PCH_INT vdd memory_16x16__precharge
+Xprecharg@3 BL_3 BLB_3 PCH_INT vdd memory_16x16__precharge
+Xprecharg@4 BL_4 BLB_4 PCH_INT vdd memory_16x16__precharge
+Xprecharg@5 BL_5 BLB_5 PCH_INT vdd memory_16x16__precharge
+Xprecharg@6 BL_6 BLB_6 PCH_INT vdd memory_16x16__precharge
+Xprecharg@7 BL_7 BLB_7 PCH_INT vdd memory_16x16__precharge
+Xprecharg@8 BL_8 BLB_8 PCH_INT vdd memory_16x16__precharge
+Xprecharg@9 BL_9 BLB_9 PCH_INT vdd memory_16x16__precharge
+Xprecharg@10 BL_10 BLB_10 PCH_INT vdd memory_16x16__precharge
+Xprecharg@11 BL_11 BLB_11 PCH_INT vdd memory_16x16__precharge
+Xprecharg@12 BL_12 BLB_12 PCH_INT vdd memory_16x16__precharge
+Xprecharg@13 BL_13 BLB_13 PCH_INT vdd memory_16x16__precharge
+Xprecharg@14 BL_14 BLB_14 PCH_INT vdd memory_16x16__precharge
+Xprecharg@15 BL_15 BLB_15 PCH_INT vdd memory_16x16__precharge
+Xrow_dec@0 RA0 RA1 RA2 RA3 WL0 WL1 WL10 WL11 WL12 WL13 WL14 WL15 WL2 WL3 WL4 WL5 WL6 WL7 WL8 WL9 DEN gnd vdd memory_16x16__4_16_HP
+Xsense_am@0 BL_L BLB_L gnd DATA_OUT_B_INT SEN_INT DATA_OUT_INT vdd memory_16x16__sense_amplifier
+Xsipo@0 ADDR_IN_INT CLK_INT CA3 CA2 CA1 CA0 gnd RA3 RA2 RA1 RA0 vdd memory_16x16__8bit_SIPO
+Xwrite_dr@0 BL_L BLB_L DATA_INT WEN_INT gnd vdd memory_16x16__write_driver
+
+* Spice Code nodes in cell cell '16x16{sch}'
+.include "tsmc018.lib"
+.param C0=1.8  C1=1.8  C2=1.8  C3=1.8
+.param R0=1.8  R1=1.8  R2=1.8  R3=1.8
+.param Tclk=10n
+VDD_SRC  VDD 0 DC 1.8
+VGND_TIE GND 0 0
+C_OUT    DATA_OUT   0 500f
+C_OUTB   DATA_OUT_B 0 500f
+VCLK   CLK_IN   0 PULSE(0 1.8 0 0.1n 0.1n {0.5*Tclk-0.1n} {Tclk}) Rser=50
+VDATA  DATA     0 PWL(0 1.8 {16.5*Tclk} 1.8 {16.6*Tclk} 0 {32.5*Tclk} 0 {32.6*Tclk} 1.8 {49*Tclk} 1.8) Rser=50
+VRW    R_W      0 PWL(0 0 {8.5*Tclk} 0 {8.6*Tclk} 1.8 {16.5*Tclk} 1.8 {16.6*Tclk} 0 {24.5*Tclk} 0 {24.6*Tclk} 1.8 {32.5*Tclk} 1.8 {32.6*Tclk} 0 {40.5*Tclk} 0 {40.6*Tclk} 1.8 {49*Tclk} 1.8) Rser=50
+VADDR  ADDR_SRC 0 PWL REPEAT FOREVER (
++ 0           {C0}   {0.5*Tclk-0.1n} {C0}
++ {0.5*Tclk}  {C1}   {1.5*Tclk-0.1n} {C1}
++ {1.5*Tclk}  {C2}   {2.5*Tclk-0.1n} {C2}
++ {2.5*Tclk}  {C3}   {3.5*Tclk-0.1n} {C3}
++ {3.5*Tclk}  {R0}   {4.5*Tclk-0.1n} {R0}
++ {4.5*Tclk}  {R1}   {5.5*Tclk-0.1n} {R1}
++ {5.5*Tclk}  {R2}   {6.5*Tclk-0.1n} {R2}
++ {6.5*Tclk}  {R3}   {8.0*Tclk-0.1n} {R3}
++ {8.0*Tclk}  {C0}
++ ) ENDREPEAT
+R_ADDR ADDR_SRC ADDR_IN 50
+.ic V(XSRAM@255:Q)=0 V(XSRAM@255:QB)=1.8
+.tran 0.01n {49*Tclk}
+.meas tran DATA_OUT_Read0   FIND V(DATA_OUT)   AT={31.8*Tclk}
+.meas tran DATA_OUT_B_Read0 FIND V(DATA_OUT_B) AT={31.8*Tclk}
+.meas tran DATA_OUT_Read1   FIND V(DATA_OUT)   AT={47.8*Tclk}
+.meas tran DATA_OUT_B_Read1 FIND V(DATA_OUT_B) AT={47.8*Tclk}
+.meas tran t_read0_bit  TRIG V(CLK_IN) VAL=0.9 TD={31.4*Tclk} FALL=1 TARG V(DATA_OUT)   VAL=0.9 TD={31.4*Tclk} FALL=1
+.meas tran t_read1_bit  TRIG V(CLK_IN) VAL=0.9 TD={47.4*Tclk} FALL=1 TARG V(DATA_OUT_B) VAL=0.9 TD={47.4*Tclk} FALL=1
+.meas tran t_write0_bit TRIG V(CLK_IN) VAL=0.9 TD={23.4*Tclk} FALL=1 TARG V(XSRAM@255:Q) VAL=0.9 TD={23.4*Tclk} FALL=1
+.meas tran t_write1_bit TRIG V(CLK_IN) VAL=0.9 TD={39.4*Tclk} FALL=1 TARG V(XSRAM@255:Q) VAL=0.9 TD={39.4*Tclk} RISE=1
+.meas tran write0_power_avg AVG -I(VDD_SRC)*1.8 FROM={23*Tclk} TO={24*Tclk}
+.meas tran read0_power_avg  AVG -I(VDD_SRC)*1.8 FROM={31*Tclk} TO={32*Tclk}
+.meas tran write1_power_avg AVG -I(VDD_SRC)*1.8 FROM={39*Tclk} TO={40*Tclk}
+.meas tran read1_power_avg  AVG -I(VDD_SRC)*1.8 FROM={47*Tclk} TO={48*Tclk}
+.meas tran V_Q_read0_disturb_max  MAX  V(XSRAM@255:Q)  FROM={31*Tclk} TO={32*Tclk}
+.meas tran V_QB_read1_disturb_max MAX  V(XSRAM@255:QB) FROM={47*Tclk} TO={48*Tclk}
+.meas tran V_Q_write0_min         MIN  V(XSRAM@255:Q)  FROM={23*Tclk} TO={24.5*Tclk}
+.meas tran V_QB_write1_min        MIN  V(XSRAM@255:QB) FROM={39*Tclk} TO={40.5*Tclk}
+.meas tran V_Q_write0_flip_cross  FIND V(XSRAM@255:Q)  WHEN V(XSRAM@255:Q)=V(XSRAM@255:QB) TD={23*Tclk} CROSS=1
+.meas tran V_Q_write1_flip_cross  FIND V(XSRAM@255:Q)  WHEN V(XSRAM@255:Q)=V(XSRAM@255:QB) TD={39*Tclk} CROSS=1
+.meas tran dV_SA_trig_read0 FIND ABS(V(BL_L)-V(BLB_L)) WHEN V(SEN_INT)=0.9 TD={31*Tclk} RISE=1
+.meas tran dV_SA_trig_read1 FIND ABS(V(BL_L)-V(BLB_L)) WHEN V(SEN_INT)=0.9 TD={47*Tclk} RISE=1
+.END

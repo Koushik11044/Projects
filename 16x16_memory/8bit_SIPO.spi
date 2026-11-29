@@ -1,0 +1,77 @@
+*** SPICE deck for cell 8bit_SIPO{lay} from library memory_16x16
+*** Created on Tue Nov 17, 2026 11:22:42
+*** Last revised on Fri Nov 20, 2026 20:08:10
+*** Written on Fri Nov 20, 2026 20:08:14 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** SUBCIRCUIT memory_16x16__dff FROM CELL dff{lay}
+.SUBCKT memory_16x16__dff CLK D gnd Q vdd
+Mnmos@20 gnd CLK net@282 gnd CMOSN L=0.18U W=0.36U AS=0.409P AD=0.232P PS=2.61U PD=1.74U
+Mnmos@21 net@285 net@282 gnd gnd CMOSN L=0.18U W=0.36U AS=0.232P AD=0.409P PS=1.74U PD=2.61U
+Mnmos@22 net@291 net@282 D gnd CMOSN L=0.18U W=0.36U AS=0.409P AD=0.277P PS=2.61U PD=1.575U
+Mnmos@23 net@293 net@285 net@291 gnd CMOSN L=0.18U W=0.36U AS=0.277P AD=0.253P PS=1.575U PD=1.575U
+Mnmos@24 gnd net@297 net@293 gnd CMOSN L=0.18U W=0.36U AS=0.253P AD=0.232P PS=1.575U PD=1.74U
+Mnmos@25 net@297 net@291 gnd gnd CMOSN L=0.18U W=0.36U AS=0.232P AD=0.277P PS=1.74U PD=1.575U
+Mnmos@26 net@299 net@285 net@297 gnd CMOSN L=0.18U W=0.36U AS=0.277P AD=0.277P PS=1.575U PD=1.575U
+Mnmos@27 net@301 net@282 net@299 gnd CMOSN L=0.18U W=0.36U AS=0.277P AD=0.253P PS=1.575U PD=1.575U
+Mnmos@28 gnd Q net@301 gnd CMOSN L=0.18U W=0.36U AS=0.253P AD=0.232P PS=1.575U PD=1.74U
+Mnmos@29 Q net@299 gnd gnd CMOSN L=0.18U W=0.36U AS=0.232P AD=0.409P PS=1.74U PD=2.61U
+Mpmos@20 vdd CLK net@282 vdd CMOSP L=0.18U W=0.72U AS=0.409P AD=0.358P PS=2.61U PD=2.01U
+Mpmos@21 net@285 net@282 vdd vdd CMOSP L=0.18U W=0.72U AS=0.358P AD=0.409P PS=2.01U PD=2.61U
+Mpmos@22 net@291 net@285 D vdd CMOSP L=0.18U W=0.72U AS=0.409P AD=0.277P PS=2.61U PD=1.575U
+Mpmos@23 net@293 net@282 net@291 vdd CMOSP L=0.18U W=0.72U AS=0.277P AD=0.253P PS=1.575U PD=1.575U
+Mpmos@24 vdd net@297 net@293 vdd CMOSP L=0.18U W=0.36U AS=0.253P AD=0.358P PS=1.575U PD=2.01U
+Mpmos@25 net@297 net@291 vdd vdd CMOSP L=0.18U W=0.72U AS=0.358P AD=0.277P PS=2.01U PD=1.575U
+Mpmos@26 net@299 net@282 net@297 vdd CMOSP L=0.18U W=0.72U AS=0.277P AD=0.277P PS=1.575U PD=1.575U
+Mpmos@27 net@301 net@285 net@299 vdd CMOSP L=0.18U W=0.72U AS=0.277P AD=0.253P PS=1.575U PD=1.575U
+Mpmos@28 vdd Q net@301 vdd CMOSP L=0.18U W=0.36U AS=0.253P AD=0.358P PS=1.575U PD=2.01U
+Mpmos@29 Q net@299 vdd vdd CMOSP L=0.18U W=0.72U AS=0.358P AD=0.409P PS=2.01U PD=2.61U
+.ENDS memory_16x16__dff
+
+*** TOP LEVEL CELL: 8bit_SIPO{lay}
+Xdff@0 CLK_IN ADDR_IN gnd Row_Addr[3] vdd memory_16x16__dff
+Xdff@1 CLK_IN Row_Addr[3] gnd Row_Addr[2] vdd memory_16x16__dff
+Xdff@2 CLK_IN Row_Addr[2] gnd Row_Addr[1] vdd memory_16x16__dff
+Xdff@3 CLK_IN Row_Addr[1] gnd Row_Addr[0] vdd memory_16x16__dff
+Xdff@4 CLK_IN Row_Addr[0] gnd Col_Addr[3] vdd memory_16x16__dff
+Xdff@5 CLK_IN Col_Addr[3] gnd Col_Addr[2] vdd memory_16x16__dff
+Xdff@6 CLK_IN Col_Addr[2] gnd Col_Addr[1] vdd memory_16x16__dff
+Xdff@7 CLK_IN Col_Addr[1] gnd Col_Addr[0] vdd memory_16x16__dff
+
+* Spice Code nodes in cell cell '8bit_SIPO{lay}'
+.include "tsmc018.lib"
+* 1. Power Supply
+VDD_SRC VDD 0 DC 1.8
+* 2. Clock Signal (10ns period = 100MHz, starting LOW)
+* Delay is set to 4.9n so the first rising edge perfectly crosses 0.9V at 5ns
+VCLK CLK_IN 0 PULSE(0 1.8 4.9n 100p 100p 4.9n 10n)
+* 3. Serial Address Input
+* Target: Row 10 (1010), Col 3 (0011). 
+* Transmission Sequence: C0(1), C1(1), C2(0), C3(0), R0(0), R1(1), R2(0), R3(1)
+* Data transitions happen safely at 2ns past the decade to ensure massive setup time.
+VADDR ADDR_IN 0 PWL(
++ 0 0
++ 1n 1.8      $ Cycle 1 & 2: Sending C0=1 and C1=1
++ 21.9n 1.8 
++ 22n 0       $ Cycle 3, 4, 5: Sending C2=0, C3=0, and R0=0
++ 51.9n 0 
++ 52n 1.8     $ Cycle 6: Sending R1=1
++ 61.9n 1.8 
++ 62n 0       $ Cycle 7: Sending R2=0
++ 71.9n 0 
++ 72n 1.8     $ Cycle 8: Sending R3=1
++ 90n 1.8
++ )
+* 4. Simulation Settings (Run for 90ns to complete all 8 shifts)
+.tran 0.1n 90n
+* 5. Verify the Final Parallel Output (Measuring at 80ns, after the 8th rising edge)
+.meas tran FINAL_R3 FIND V(Row_Addr[3]) AT=80n
+.meas tran FINAL_R2 FIND V(Row_Addr[2]) AT=80n
+.meas tran FINAL_R1 FIND V(Row_Addr[1]) AT=80n
+.meas tran FINAL_R0 FIND V(Row_Addr[0]) AT=80n
+.meas tran FINAL_C3 FIND V(Col_Addr[3]) AT=80n
+.meas tran FINAL_C2 FIND V(Col_Addr[2]) AT=80n
+.meas tran FINAL_C1 FIND V(Col_Addr[1]) AT=80n
+.meas tran FINAL_C0 FIND V(Col_Addr[0]) AT=80n
+.END
